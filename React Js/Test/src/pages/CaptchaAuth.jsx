@@ -18,6 +18,7 @@ const CaptchaAuth = () => {
      <button onClick={handleVerify} style={styles.button}>Verify</button>
 
 <button onClick={generateCaptcha} style={styles.refreshButton}>Refresh CAPTCHA</button>
+<p style={{ ...styles.message, color: isError ? "red" : "green"}}>{message}</p>
         
     </div>
   )
