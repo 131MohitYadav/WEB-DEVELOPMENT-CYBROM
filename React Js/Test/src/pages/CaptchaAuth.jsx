@@ -1,4 +1,51 @@
-import React from 'react'
+import React, {useState, useEffect, useCallback} from 'react';
+
+
+
+ function CaptchaAuth({ onVerified}) {
+    const [captcha, setCaptcha] = useState("");
+    const[input, setInput] = useState("");
+    const[message, setMessage] = useState("");
+    const[isError, setIsError] = useState(false);
+
+
+    const generateCaptcha = useCallback(() => {
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ3456789"
+        let code = "";
+        for(let i = 0; i < 5; i++){
+            code += chars[Math.floor(Math.random() * chars.length)];
+        }
+        setCaptcha(code);
+        setInput("");
+        setMessage("");
+        setIsError(false);
+    }, []);
+
+    useEffect(() => {
+        generateCaptcha();
+    }, [generateCaptcha]);
+
+    const handleVerify = () => {
+        const userValue = input.trim().toUpperCase();
+
+        if(!userValue){
+            setMessage("Please enter the CAPTCHA code.");
+            setIsError(true);
+            return;
+        }
+
+        if ( userValue === captcha){
+            setMessage("Verified Successfully!");
+            setIsError(false);
+            if(onVerified) onVerified(true);
+        } else {
+            setMessage("Wrong CAPTCHA. Please try again.");
+            setIsError(true);
+            generateCaptcha();
+            if(onVerified) onVerified(false);
+        }
+    };
+}
 
 const CaptchaAuth = () => {
   return (
@@ -21,7 +68,7 @@ const CaptchaAuth = () => {
 <p style={{ ...styles.message, color: isError ? "red" : "green"}}>{message}</p>
         
     </div>
-  )
+  );
 }
 
 export default CaptchaAuth
