@@ -14,9 +14,11 @@ const CaptchaAuth = () => {
         style={Styles.input}
         />
 
-        {
-            <button onClick={handleVerify} style={styles.button}>Verify</button>
-        }
+        
+     <button onClick={handleVerify} style={styles.button}>Verify</button>
+
+<button onClick={generateCaptcha} style={styles.refreshButton}>Refresh CAPTCHA</button>
+        
     </div>
   )
 }
