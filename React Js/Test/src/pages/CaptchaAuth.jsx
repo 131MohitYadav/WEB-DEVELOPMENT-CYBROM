@@ -1,0 +1,24 @@
+import React from 'react'
+
+const CaptchaAuth = () => {
+  return (
+    <div style={StyleSheet.box}>
+        <h3>CAPTCHA Verification</h3>
+
+        <input
+        type='text'
+        value={input}
+        placeholder="Enter the code above"
+        onChange={(e) => setInput(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && handleVerify()}
+        style={Styles.input}
+        />
+
+        {
+            <button onClick={handleVerify} style={styles.button}>Verify</button>
+        }
+    </div>
+  )
+}
+
+export default CaptchaAuth
