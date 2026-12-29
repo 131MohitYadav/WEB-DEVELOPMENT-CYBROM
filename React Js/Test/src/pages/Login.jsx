@@ -111,8 +111,13 @@ const Login = () => {
   >
     <i className={showPassword ? "fa fa-eye-slash" : "fa fa-eye"}></i>
   </button>
+</div>
 
 
+{/* Captcha component right before login button  */}
+
+<div style={{marginBottom: "15px"}}>
+  <CaptchaAuth onVerified={setIsCaptchaVerified} />
 </div>
 
 
@@ -128,7 +133,17 @@ const Login = () => {
             </a>
           </div>
 
-          <button className="login-button" onClick={handleLogin}>
+          {/* Disable login button until Captcha is verified */}
+
+
+          <button className="login-button"
+           onClick={handleLogin}
+           disabled={!isCaptchaVerified}
+           style={{
+            opacity: isCaptchaVerified ? 1: 0.5,
+            cursor: isCaptchaVerified ? "pointer" : "not-allowed",
+           }}
+           >
             Log in
           </button>
 
