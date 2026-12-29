@@ -9,6 +9,10 @@ const Login = () => {
   // added
   const [showPassword, setShowPassword] = useState(false);
 
+  // state to track Captcha verification
+
+  const[isCaptchaVerified, setIsCaptchaVerified] = useState(false);
+
   const [formData, setFormData] = useState({
     identifier: "", // username or email
     password: "",
@@ -31,6 +35,12 @@ const Login = () => {
       return;
     }
 
+    // Check if captcha is verified before login or not
+    if(!isCaptchaVerified){
+        setError("Please verify the CAPTCHA first!");
+        return;
+    }
+
     const storedUser = JSON.parse(localStorage.getItem("user"));
 
     if (!storedUser) {
@@ -48,6 +58,8 @@ const Login = () => {
       navigate("/home");
     } else {
       setError("Invalid username/email or password!");
+      // Reset captcha on failed login attempt
+      setIsCaptchaVerified(false);
     }
   };
 
