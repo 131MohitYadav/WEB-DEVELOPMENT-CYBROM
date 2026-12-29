@@ -77,7 +77,7 @@ const Login = () => {
 
           <input
             type="text"
-            name="identifier"  // ✅ username or email
+            name="identifier"  
             placeholder="Username or Email"
             className="login21-input"
             value={formData.identifier}
